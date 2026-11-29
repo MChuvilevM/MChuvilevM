@@ -42,6 +42,12 @@
 
 ---
 
+## ᛟ Open Source Contributions
+
+* **[vbondarevsky/Connector#170](https://github.com)** — синхронизация английской документации (`README-EN.md`), добавление описания Bearer-аутентификации и исправление имени метода `AsXDTO`.
+
+---
+
 ## ᛗ Связь
 
 <div align="center">
