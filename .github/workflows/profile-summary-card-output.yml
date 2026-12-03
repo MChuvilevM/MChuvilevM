@@ -1,36 +1,38 @@
-name: GitHub Metrics
+name: GitHub-Profile-Summary-Cards
 
 on:
   schedule:
-    - cron: "0 */24 * * *"
+    - cron: "* */24 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  metrics:
+  build:
     runs-on: ubuntu-latest
+    name: generate-profile-summary-cards
     steps:
-      - uses: lowlighter/metrics@latest
+      - uses: actions/checkout@v5
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: MChuvilevM
+          THEME: tokyonight
+          UTC_OFFSET: 3
+
+      - name: Generate GitHub Stats Card
+        uses: stats-organization/github-readme-stats-action@v2
         with:
+          card: stats
+          options: username=MChuvilevM&show_icons=true&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3&text_color=38bdae&ring_color=bf91f3&card_width=385
+          path: profile-summary-card-output/tokyonight/rank.svg
           token: ${{ secrets.GITHUB_TOKEN }}
-          user: MChuvilevM
-          filename: github-metrics.svg
-          template: classic
-          base: header, activity, community, repositories, metadata
-          config_timezone: Europe/Moscow
-          config_twemoji: yes
-          config_display: large
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: half-year
-          plugin_languages: yes
-          plugin_languages_limit: 5
-          plugin_languages_indepth: yes
-          plugin_languages_analysis_timeout: 15
-          plugin_lines: yes
-          plugin_followup: yes
-          plugin_habits: yes
-          plugin_habits_from: 200
-          plugin_habits_charts: yes
-          use_prebuilt_image: yes
+
+      - name: Commit Rank SVG
+        run: |
+          git config user.name "profile-summary-cards[bot]"
+          git config user.email "41898282+github-actions[bot]@://github.com"
+          git add profile-summary-card-output/tokyonight/rank.svg
+          git diff --staged --quiet || git commit -m "chore: update GitHub rank card"
+          git push
