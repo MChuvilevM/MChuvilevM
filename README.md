@@ -66,6 +66,6 @@
 
 ![Repos per Language](./profile-summary-card-output/tokyonight/1-repos-per-language.svg) ![Most Commit Language](./profile-summary-card-output/tokyonight/2-most-commit-language.svg)
 
-![Stats](./profile-summary-card-output/tokyonight/3-stats.svg) ![Trophy](./profile-summary-card-output/tokyonight/5-trophy.svg)
+<img src="./profile-summary-card-output/tokyonight/3-stats.svg" width="340" /> <img src="./profile-summary-card-output/rank.svg" width="340" />
 
 </div>
