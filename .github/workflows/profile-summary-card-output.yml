@@ -22,20 +22,12 @@ jobs:
           UTC_OFFSET: 3
 
       - name: Generate GitHub Stats Card
-        uses: rickstaa/action-create-github-readme-stats-card@v1
+        uses: stats-organization/github-readme-stats-action@v2
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          username: MChuvilevM
+          card: stats
+          options: username=MChuvilevM&show_icons=true&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3&text_color=38bdae&ring_color=bf91f3&card_width=350
           path: profile-summary-card-output/tokyonight/rank.svg
-          theme: tokyonight
-          show_icons: true
-          hide_border: true
-          bg_color: 1a1b27
-          title_color: 70a5fd
-          icon_color: bf91f3
-          text_color: 38bdae
-          ring_color: bf91f3
-          card_width: 350
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit Rank SVG
         run: |
