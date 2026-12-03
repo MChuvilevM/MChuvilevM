@@ -21,22 +21,21 @@ jobs:
           THEME: tokyonight
           UTC_OFFSET: 3
 
-      - name: Generate GitHub Rank SVG
-        run: |
-          python3 -c '
-          import re, math
-          svg = open("profile-summary-card-output/tokyonight/3-stats.svg", encoding="utf-8").read()
-          nums = [int(x.replace(",", "")) for x in re.findall(r">\s*([\d,]+)\s*<", svg)]
-          stars, commits, prs, issues, contrib = (nums + [0]*5)[:5]
-          cdf = lambda x: x / (x + 1)
-          score = 1 - (2*cdf(commits/250) + 3*cdf(prs/50) + cdf(issues/25) + cdf(contrib/6) + 4*cdf(stars/50)) / 11
-          pct = score * 100
-          grade = "S+" if pct<=1 else "S" if pct<=12.5 else "A++" if pct<=25 else "A+" if pct<=37.5 else "A" if pct<=50 else "B+" if pct<=62.5 else "B" if pct<=75 else "B-" if pct<=87.5 else "C"
-          r, circ = 40, 2 * math.pi * 40
-          prog = circ * (1 - score)
-          out = f"""<svg xmlns="http://w3.org" width="350" height="170" viewBox="0 0 350 170" fill="none"><rect x="0.5" y="0.5" rx="4.5" height="169" width="349" fill="#1a1b27"/><text x="25" y="35" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="600">GitHub Rank</text><g transform="translate(95, 98)"><circle cx="0" cy="0" r="{r}" stroke="#bf91f3" stroke-width="6" stroke-opacity="0.2"/><circle cx="0" cy="0" r="{r}" stroke="#bf91f3" stroke-width="6" stroke-dasharray="{circ:.2f}" stroke-dashoffset="{circ - prog:.2f}" stroke-linecap="round" transform="rotate(-90)"/><text x="0" y="9" text-anchor="middle" fill="#38bdae" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="24" font-weight="700">{grade}</text></g><g transform="translate(165, 68)" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12"><text x="0" y="0" fill="#70a5fd">Score:</text><text x="95" y="0" fill="#38bdae" font-weight="600">{100 - pct:.1f}%</text><text x="0" y="22" fill="#70a5fd">Commits:</text><text x="95" y="22" fill="#38bdae" font-weight="600">{commits}</text><text x="0" y="44" fill="#70a5fd">PRs &amp; Issues:</text><text x="95" y="44" fill="#38bdae" font-weight="600">{prs + issues}</text><text x="0" y="66" fill="#70a5fd">Contributed:</text><text x="95" y="66" fill="#38bdae" font-weight="600">{contrib}</text></g></svg>"""
-          open("profile-summary-card-output/tokyonight/rank.svg", "w", encoding="utf-8").write(out)
-          '
+      - name: Generate GitHub Stats Card
+        uses: rickstaa/action-create-github-readme-stats-card@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          username: MChuvilevM
+          path: profile-summary-card-output/tokyonight/rank.svg
+          theme: tokyonight
+          show_icons: true
+          hide_border: true
+          bg_color: 1a1b27
+          title_color: 70a5fd
+          icon_color: bf91f3
+          text_color: 38bdae
+          ring_color: bf91f3
+          card_width: 350
 
       - name: Commit Rank SVG
         run: |
