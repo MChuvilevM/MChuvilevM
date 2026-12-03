@@ -61,11 +61,11 @@
 [![Email](https://img.shields.io/badge/Yandex_Mail-FF0000?style=for-the-badge&logo=yandex&logoColor=white)](mailto:m.chuvilev.adm1n@yandex.ru)
 
 <div align="center">
-
+  
 ![Profile Details](./profile-summary-card-output/tokyonight/0-profile-details.svg)
 
 ![Repos per Language](./profile-summary-card-output/tokyonight/1-repos-per-language.svg) ![Most Commit Language](./profile-summary-card-output/tokyonight/2-most-commit-language.svg)
 
-![Stats](./profile-summary-card-output/tokyonight/3-stats.svg) ![GitHub Rank](./profile-summary-card-output/tokyonight/rank.svg)
+![Stats](./profile-summary-card-output/tokyonight/3-stats.svg) ![Productive Time](./profile-summary-card-output/tokyonight/4-productive-time.svg)
 
 </div>
