@@ -66,6 +66,6 @@
 
 ![Repos per Language](./profile-summary-card-output/tokyonight/1-repos-per-language.svg) ![Most Commit Language](./profile-summary-card-output/tokyonight/2-most-commit-language.svg)
 
-![Stats](./profile-summary-card-output/tokyonight/3-stats.svg) ![GitHub Rank](https://vercel.app)
+![Stats](./profile-summary-card-output/tokyonight/3-stats.svg) ![Trophy](./profile-summary-card-output/tokyonight/5-trophy.svg)
 
 </div>
