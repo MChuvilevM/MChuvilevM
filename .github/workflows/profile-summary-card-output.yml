@@ -23,60 +23,35 @@ jobs:
 
       - name: Generate GitHub Rank SVG
         run: |
-          python3 - << 'EOF'
+          python3 -c '
           import re, math
-
-          with open("profile-summary-card-output/tokyonight/3-stats.svg", "r", encoding="utf-8") as f:
-              svg = f.read()
-
-          nums = [int(x.replace(",", "")) for x in re.findall(r'>\s*([\d,]+)\s*<', svg)]
+          svg = open("profile-summary-card-output/tokyonight/3-stats.svg", encoding="utf-8").read()
+          nums = [int(x.replace(",", "")) for x in re.findall(r">\s*([\d,]+)\s*<", svg)]
           stars, commits, prs, issues, contrib = (nums + [0]*5)[:5]
-
-          def cdf(x):
-              return x / (x + 1)
-
-          rank_score = 1 - (
-              2 * cdf(commits / 250) +
-              3 * cdf(prs / 50) +
-              1 * cdf(issues / 25) +
-              1 * cdf(contrib / 6) +
-              4 * cdf(stars / 50)
-          ) / 11
-
-          pct = rank_score * 100
-          if pct <= 1: grade = "S+"
-          elif pct <= 12.5: grade = "S"
-          elif pct <= 25: grade = "A++"
-          elif pct <= 37.5: grade = "A+"
-          elif pct <= 50: grade = "A"
-          elif pct <= 62.5: grade = "B+"
-          elif pct <= 75: grade = "B"
-          elif pct <= 87.5: grade = "B-"
-          else: grade = "C"
-
-          r = 40
-          circ = 2 * math.pi * r
-          progress = circ * (1 - rank_score)
-
-          out = f'''<svg xmlns="http://w3.org" width="350" height="170" viewBox="0 0 350 170" fill="none">
-            <rect x="0.5" y="0.5" rx="4.5" height="99%" stroke="#e4e2e2" width="349" fill="#1a1b27" stroke-opacity="0"/>
-            <text x="25" y="35" fill="#70a5fd" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-size="18" font-weight="600">GitHub Rank</text>
-            <g transform="translate(95, 98)">
-              <circle cx="0" cy="0" r="{r}" stroke="#bf91f3" stroke-width="6" stroke-opacity="0.2"/>
-              <circle cx="0" cy="0" r="{r}" stroke="#bf91f3" stroke-width="6" stroke-dasharray="{circ:.2f}" stroke-dashoffset="{circ - progress:.2f}" stroke-linecap="round" transform="rotate(-90)"/>
-              <text x="0" y="9" text-anchor="middle" fill="#38bdae" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-size="24" font-weight="700">{grade}</text>
-            </g>
-            <g transform="translate(165, 68)" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-size="12">
-              <text x="0" y="0" fill="#70a5fd">Score:</text><text x="95" y="0" fill="#38bdae" font-weight="600">{100 - pct:.1f}%</text>
-              <text x="0" y="22" fill="#70a5fd">Commits:</text><text x="95" y="22" fill="#38bdae" font-weight="600">{commits}</text>
-              <text x="0" y="44" fill="#70a5fd">PRs &amp; Issues:</text><text x="95" y="44" fill="#38bdae" font-weight="600">{prs + issues}</text>
-              <text x="0" y="66" fill="#70a5fd">Contributed:</text><text x="95" y="66" fill="#38bdae" font-weight="600">{contrib}</text>
-            </g>
-          </svg>'''
-
-          with open("profile-summary-card-output/tokyonight/rank.svg", "w", encoding="utf-8") as f:
-              f.write(out)
-          EOF
+          cdf = lambda x: x / (x + 1)
+          score = 1 - (2*cdf(commits/250) + 3*cdf(prs/50) + cdf(issues/25) + cdf(contrib/6) + 4*cdf(stars/50)) / 11
+          pct = score * 100
+          grade = "S+" if pct<=1 else "S" if pct<=12.5 else "A++" if pct<=25 else "A+" if pct<=37.5 else "A" if pct<=50 else "B+" if pct<=62.5 else "B" if pct<=75 else "B-" if pct<=87.5 else "C"
+          r, circ = 40, 2 * math.pi * 40
+          prog = circ * (1 - score)
+          out = (
+              f"<svg xmlns=\"http://w3.org\" width=\"350\" height=\"170\" viewBox=\"0 0 350 170\" fill=\"none\">"
+              f"<rect x=\"0.5\" y=\"0.5\" rx=\"4.5\" height=\"169\" width=\"349\" fill=\"#1a1b27\"/>"
+              f"<text x=\"25\" y=\"35\" fill=\"#70a5fd\" font-family=\"Segoe UI, Ubuntu, Sans-Serif\" font-size=\"18\" font-weight=\"600\">GitHub Rank</text>"
+              f"<g transform=\"translate(95, 98)\">"
+              f"<circle cx=\"0\" cy=\"0\" r=\"{r}\" stroke=\"#bf91f3\" stroke-width=\"6\" stroke-opacity=\"0.2\"/>"
+              f"<circle cx=\"0\" cy=\"0\" r=\"{r}\" stroke=\"#bf91f3\" stroke-width=\"6\" stroke-dasharray=\"{circ:.2f}\" stroke-dashoffset=\"{circ - prog:.2f}\" stroke-linecap=\"round\" transform=\"rotate(-90)\"/>"
+              f"<text x=\"0\" y=\"9\" text-anchor=\"middle\" fill=\"#38bdae\" font-family=\"Segoe UI, Ubuntu, Sans-Serif\" font-size=\"24\" font-weight=\"700\">{grade}</text>"
+              f"</g>"
+              f"<g transform=\"translate(165, 68)\" font-family=\"Segoe UI, Ubuntu, Sans-Serif\" font-size=\"12\">"
+              f"<text x=\"0\" y=\"0\" fill=\"#70a5fd\">Score:</text><text x=\"95\" y=\"0\" fill=\"#38bdae\" font-weight=\"600\">{100 - pct:.1f}%</text>"
+              f"<text x=\"0\" y=\"22\" fill=\"#70a5fd\">Commits:</text><text x=\"95\" y=\"22\" fill=\"#38bdae\" font-weight=\"600\">{commits}</text>"
+              f"<text x=\"0\" y=\"44\" fill=\"#70a5fd\">PRs &amp; Issues:</text><text x=\"95\" y=\"44\" fill=\"#38bdae\" font-weight=\"600\">{prs + issues}</text>"
+              f"<text x=\"0\" y=\"66\" fill=\"#70a5fd\">Contributed:</text><text x=\"95\" y=\"66\" fill=\"#38bdae\" font-weight=\"600\">{contrib}</text>"
+              f"</g></svg>"
+          )
+          open("profile-summary-card-output/tokyonight/rank.svg", "w", encoding="utf-8").write(out)
+          '
 
       - name: Commit Rank SVG
         run: |
