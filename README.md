@@ -63,7 +63,9 @@
 <div align="center">
   
 ![Profile Details](./profile-summary-card-output/tokyonight/0-profile-details.svg)
-![Repos per Language](./profile-summary-card-output/tokyonight/1-repos-per-language.svg)![Most Commit Language](./profile-summary-card-output/tokyonight/2-most-commit-language.svg)
-![Stats](./profile-summary-card-output/tokyonight/3-stats.svg)![Stats](./profile-summary-card-output/tokyonight/rank.svg)
+
+![Repos per Language](./profile-summary-card-output/tokyonight/1-repos-per-language.svg) ![Most Commit Language](./profile-summary-card-output/tokyonight/2-most-commit-language.svg)
+
+![GitHub Rank](./profile-summary-card-output/tokyonight/rank.svg)
 
 </div>
