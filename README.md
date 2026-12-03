@@ -63,6 +63,6 @@
 <div align="center">
   
 ![Profile Details](./profile-summary-card-output/tokyonight/0-profile-details.svg)
-![Repos per Language](./profile-summary-card-output/tokyonight/1-repos-per-language.svg)![Most Commit Language](./profile-summary-card-output/tokyonight/2-most-commit-language.svg)
+<img src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" width="352" /><img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="352" />
 ![GitHub Rank](./profile-summary-card-output/tokyonight/rank.svg)
 </div>
