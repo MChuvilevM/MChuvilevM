@@ -62,5 +62,7 @@
 
 <div align="center">
   
-![GitHub Metrics](./github-metrics.svg)
+![Profile Details](./profile-summary-card-output/tokyonight/0-profile-details.svg)
+![Repos per Language](./profile-summary-card-output/tokyonight/1-repos-per-language.svg)![Most Commit Language](./profile-summary-card-output/tokyonight/2-most-commit-language.svg)
+![GitHub Rank](./profile-summary-card-output/tokyonight/rank.svg)
 </div>
