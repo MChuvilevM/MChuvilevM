@@ -8,7 +8,7 @@
 [![1C:Enterprise 8.3](https://img.shields.io/badge/1С:Предприятие-8.3_BSL-FFCC00?style=plastic&labelColor=E30613&logoColor=white)](https://github.com/MChuvilevM/1C-chestny-znak-warehouse)
 [![REST API](https://img.shields.io/badge/REST_API-JSON_%2F_HTTP-009688?style=plastic&logo=fastapi&logoColor=white)](https://github.com/MChuvilevM/1C-chestny-znak-warehouse)
 ![SQL](https://shields.io/badge/SQL%2F_HTTP-009688?style=plastic&logo=sql&logoColor=white)
-
+[![OpenYellow](https://openyellow.openintegrations.dev/data/badges/1227221203.png)](https://openyellow.org/grid?filter=top&repo=1227221203)
 </div>
 
 ---
