@@ -32,10 +32,7 @@
 ## ᚱ Ключевые проекты
 
 ### ᛟ **[1C-chestny-znak-warehouse](https://github.com/MChuvilevM/1C-chestny-znak-warehouse)**
-**Складской учёт маркированного товара на 1С 8.3 (Такси) с живой интеграцией в ГИС МТ «Честный ЗНАК» (True API, УКЭП PKCS#7, IIS HTTP-сервис), разбором GS1 DataMatrix, правами доступа RBAC/RLS, отчётами на СКД и выгрузкой проводок в 1С:Бухгалтерию 3.0 по стандарту БСП**
-
-* **Интеграция с «Честным ЗНАКом» и криптография:** авторизация по УКЭП через ГОСТ Р 34.10-2012 (КриптоПро CSP / PKCS#7) с режимом эмуляции, кэширование сессионного токена на 10 часов, онлайн-проверка статусов кодов маркировки по REST API и собственный HTTP-сервис заглушка на IIS.
-* **Склад, бухгалтерия и безопасность:** сканирование и парсинг GS1 DataMatrix без дублей и пересорта, быстрый контроль остатков через виртуальные таблицы 1С, разделение прав для кладовщика и бухгалтера (RBAC + RLS), отчётность на СКД и автоматическая выгрузка проводок в БП 3.0
+**Мой любимый репозиторий**
 
 ### ᛉ **[DecoSentryPro v4.0](https://github.com/MChuvilevM/DecoSentryPro)**
 **Мониторинг и диагностика mesh-сетей TP-Link Deco (опрос узлов, контроль состояния и уведомления)**
@@ -52,11 +49,12 @@
 
 ---
 
-## ᛗ Связь
+## ᛗ Где меня найти
 
 <div align="center">
 
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Kingofwands)
+[![Telegram Канал](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/MChuvilevM)
+[![Telegram Личка](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Kingofwands)
 [![hh.ru](https://img.shields.io/badge/hh.ru-Резюме-D6001C?style=for-the-badge&logo=hh&logoColor=white)](https://hh.ru/resume/5739ae64ff11665edc0039ed1f516e44503953?hhtmFrom=profile)
 [![Email](https://img.shields.io/badge/Yandex_Mail-FF0000?style=for-the-badge&logo=yandex&logoColor=white)](mailto:m.chuvilev.adm1n@yandex.ru)
 
