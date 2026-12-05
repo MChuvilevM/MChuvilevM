@@ -53,7 +53,7 @@
 
 <div align="center">
 
-[![Telegram Канал](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/MChuvilevM)
+<a href="https://t.me/MChuvilevM"><img alt="Telegram Канал" src="https://shields.io"></a>
 [![Telegram Личка](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Kingofwands)
 [![hh.ru](https://img.shields.io/badge/hh.ru-Резюме-D6001C?style=for-the-badge&logo=hh&logoColor=white)](https://hh.ru/resume/5739ae64ff11665edc0039ed1f516e44503953?hhtmFrom=profile)
 [![Email](https://img.shields.io/badge/Yandex_Mail-FF0000?style=for-the-badge&logo=yandex&logoColor=white)](mailto:m.chuvilev.adm1n@yandex.ru)
