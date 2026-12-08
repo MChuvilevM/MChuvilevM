@@ -35,10 +35,10 @@
 **Мой любимый репозиторий**
 
 ### ᛉ **[DecoSentryPro v4.0](https://github.com/MChuvilevM/DecoSentryPro)**
-**Мониторинг и диагностика mesh-сетей TP-Link Deco (опрос узлов, контроль состояния и уведомления)**
+**Мониторинг и диагностика mesh-сетей TP-Link Deco (опрос узлов, контроль состояния и уведомления)**, (переписан на Rust, до конца этого года будет релиз версии на Rust/BSL)
 
 ### ᛟ **[SynoGuard-PS](https://github.com/MChuvilevM/SynoGuard-PS)**
-**Утилита на PowerShell 5.1 для контроля корпоративных Synology NAS: SNMP-опрос, S.M.A.R.T.-диски и здоровье массивов**
+**Утилита на PowerShell 5.1 для контроля корпоративных Synology NAS: SNMP-опрос, S.M.A.R.T.-диски и здоровье массивов**, (скоро будет переписан на Rust)
 
 ---
 
