@@ -61,7 +61,7 @@
 
 <div align="center">
   
-![Profile Details](./profile-summary-card-output/tokyonight/0-profile-details.svg)
+[![MChuvilevM on GitRanks: profile](https://gitranks.com/badge/user/MChuvilevM/profile-card.svg?scheme=night)](https://gitranks.com/profile/MChuvilevM)
 <img src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" width="352" /><img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="352" />
 ![GitHub Rank](./profile-summary-card-output/tokyonight/rank.svg)
 </div>
