@@ -59,14 +59,9 @@
 [![hh.ru](https://img.shields.io/badge/hh.ru-Резюме-D6001C?style=for-the-badge&logo=hh&logoColor=white)](https://hh.ru/resume/5739ae64ff11665edc0039ed1f516e44503953?hhtmFrom=profile)
 [![Email](https://img.shields.io/badge/Yandex_Mail-FF0000?style=for-the-badge&logo=yandex&logoColor=white)](mailto:m.chuvilev.adm1n@yandex.ru)
 
-<div align="center">
-  
-[![MChuvilevM on GitRanks: profile](https://gitranks.com/badge/user/MChuvilevM/profile-card.svg?scheme=night)](https://gitranks.com/profile/MChuvilevM)
+---
 
-<div align="center">
-
-<img src="./profile-summary-card-output/tokyonight/rank.svg" width="385" />
+[![MChuvilevM on GitRanks: profile](https://gitranks.com/badge/user/MChuvilevM/profile-card.svg?scheme=night)](https://gitranks.com/profile/MChuvilevM)<img src="./profile-summary-card-output/tokyonight/rank.svg" width="385" />
 <br />
 <img src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" width="352" /><img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="352" />
-
 </div>
